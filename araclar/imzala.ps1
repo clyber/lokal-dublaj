@@ -3,7 +3,8 @@
 # Her yeni imzada firefox\manifest.json "version" artırılmalı (Mozilla aynı sürümü ikinci kez imzalamaz).
 # Sonra: imzali\lokal-dublaj-<sürüm>.xpi'yi GitHub'da v<sürüm> sürümüne yükle, guncelleme.json'u commit et;
 # kurulu eklentiler (update_url) yeni sürümü kendiliğinden alır.
-param([string]$Anahtar = "$env:USERPROFILE\Desktop\amo-anahtar.env.txt")
+# Anahtar dosyası 2026-11-26'da masaüstünden kasanın git dışı klasörüne taşındı.
+param([string]$Anahtar = "$env:USERPROFILE\Documents\Beyin\.claude\gizli\amo-anahtar.env.txt")
 $ErrorActionPreference = 'Stop'
 $kok = Split-Path $PSScriptRoot
 $s = @(Get-Content $Anahtar | Where-Object { $_.Trim() } | ForEach-Object { ($_ -split '=', 2)[-1].Trim() })
